@@ -1,0 +1,706 @@
+\documentclass[11pt,a4paper]{article}
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\usepackage[margin=28mm,top=26mm,bottom=27mm,headheight=15pt,headsep=6mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[sc]{mathpazo}
+\usepackage{amsmath,amssymb,amsthm,microtype,fancyhdr,xcolor}
+\usepackage[unicode=true,colorlinks=true,bookmarksopen=true]{hyperref}
+\definecolor{charcoal}{HTML}{242424}
+\definecolor{slate}{HTML}{494949}
+\hypersetup{pdftitle={Partial results on Hadwiger's covering conjecture in dimension four},
+ pdfauthor={Mack Grenfell},
+ pdfsubject={Illumination of convex bodies near the cube and of small centrally symmetric polytopes},
+ pdfkeywords={Hadwiger covering conjecture, illumination number, convex body, cube, central symmetry, antipodal points, John ellipsoid},
+ linkcolor=charcoal,citecolor=charcoal,urlcolor=charcoal}
+\pagestyle{fancy}\fancyhf{}\renewcommand{\headrulewidth}{0pt}
+\fancyhead[L]{\color{slate}\small\itshape Partial results on Hadwiger's conjecture in dimension four}
+\fancyhead[R]{\color{slate}\small\thepage}
+\fancypagestyle{first}{\fancyhf{}\fancyfoot[C]{\small\thepage}}
+\newtheoremstyle{paper}{8pt}{8pt}{\itshape}{}{\color{charcoal}\bfseries}{.}{.5em}{}
+\theoremstyle{paper}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\R}{\mathbb R}
+\newcommand{\conv}{\operatorname{conv}}
+\newcommand{\inte}{\operatorname{int}}
+\newcommand{\relint}{\operatorname{relint}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\dto}[1]{\href{https://doi.org/#1}{doi #1}}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\hex}[1]{\href{https://hexagonmath.org/#1}{hexagon:#1}}
+\makeatletter
+\renewcommand\section{\@startsection{section}{1}{\z@}{-2.4ex plus -.4ex minus -.2ex}{1.1ex plus .2ex}{\normalfont\large\bfseries\color{charcoal}}}
+\renewcommand\subsection{\@startsection{subsection}{2}{\z@}{-1.8ex plus -.3ex minus -.2ex}{.7ex plus .1ex}{\normalfont\normalsize\bfseries\color{charcoal}}}
+\makeatother
+\setlength{\parindent}{1.25em}
+\setlength{\emergencystretch}{1.5em}
+\numberwithin{equation}{section}
+\widowpenalty=8000\clubpenalty=8000\raggedbottom
+\setlength{\abovedisplayskip}{8pt plus 2pt minus 3pt}
+\setlength{\belowdisplayskip}{8pt plus 2pt minus 3pt}
+\linespread{1.05}
+\begin{document}
+\thispagestyle{first}
+\begingroup\setlength{\parindent}{0pt}
+{\fontsize{22}{27}\selectfont\bfseries Partial results on Hadwiger's covering\\ conjecture in dimension four\par}
+\vspace{8pt}
+{\large Mack Grenfell\hfill{\normalsize 28 December 2026}\par}
+\endgroup\vspace{11pt}
+\noindent
+\begingroup\small\textbf{Abstract.}
+Hadwiger's covering conjecture says that the boundary of every convex body in $\R^d$ can be illuminated by $2^d$ directions. It is open in dimension four, also for centrally symmetric bodies, and we do not settle it. We prove the bound $16$ for some classes of four-dimensional bodies. (1) There is $\eta>0$ such that 16 directions suffice for every convex body $K$ with $(2+\eta)^{-1}Q\subseteq K\subseteq Q$, where $Q$ is a parallelotope centred at the origin. No symmetry of $K$ is assumed. In particular they suffice for every centrally symmetric body at Banach--Mazur distance at most $2+\eta$ from the cube. (2) If a centrally symmetric body other than a parallelotope has seven pairs of opposite boundary points and all $14$ points are mutually antipodal, its illumination number is exactly $14$. (3) Centrally symmetric polytopes with at most $20$ vertices that are not parallelotopes need at most $14$ directions, which is sharp, and those with at most $26$ vertices need at most $16$. (4) Sixteen directions suffice if a John decomposition of the identity uses at most five pairs of contact points, for instance for centrally symmetric polytopes with at most ten facets. All four results use finite computations in exact arithmetic. The one for (1) is a statement about all $3^{24}$ ways to divide the $24$ vectors $\pm e_i\pm e_j$ among the body, its polar and neither.
+\par\endgroup
+
+\section{Results}
+
+A \emph{convex body} is a compact convex set with nonempty interior. A direction $u\ne0$ \emph{illuminates} a boundary point $x$ of a convex body $K$ if $x+tu\in\inte K$ for some $t>0$, and $I(K)$ is the least number of directions that illuminate the whole boundary. By Boltyanski \cite{boltyanski}, $I(K)$ is also the least number of smaller positive homothetic copies of $K$ that cover $K$. Hadwiger \cite{hadwiger} and Gohberg and Markus \cite{gm} conjectured that $I(K)\le2^d$ for every convex body $K\subset\R^d$, with equality only for parallelotopes, that is, affine images of the cube. For the cube $2^d$ directions are necessary, since at each vertex the signs of all coordinates of the direction are prescribed.
+
+The conjecture is open in dimension four. This paper does not settle it, not even for centrally symmetric bodies. It gives classes of four-dimensional bodies for which $16$ or fewer directions suffice.
+
+\begin{theorem}\label{t:half}
+There is a constant $\eta>0$ with the following property. Let $Q\subset\R^4$ be a parallelotope centred at the origin and let $K$ be a convex body with
+\[
+ \tfrac1{2+\eta}\,Q\subseteq K\subseteq Q .
+\]
+Then $I(K)\le16$. If $K=-K$, the $16$ directions can be chosen as eight opposite pairs.
+\end{theorem}
+
+The body $K$ need not be symmetric, but both parallelotopes have the same centre and orientation. The proof gives no value of $\eta$. For a centrally symmetric $K$ the hypothesis says that the Banach--Mazur distance of $K$ and the cube is at most $2+\eta$. For $\frac1\rho Q\subseteq K\subseteq Q$ with $\rho<2$ the $16$ diagonals of the cube suffice for a simple reason, in every dimension (see the end of Section~\ref{s:half}). At $\rho=2$ this fails. The value $2$ occurs naturally: it is the exact distance of the four-dimensional cross-polytope and the cube, by Kobos and Varivoda \cite{kv}. If every centrally symmetric body in $\R^4$ had distance at most $2$ from the cube, the conjecture would follow for these bodies. We know no such bound.
+
+Two points $x\ne y$ of $K$ are \emph{antipodal} in $K$ if they lie on two distinct parallel supporting hyperplanes.
+
+\begin{theorem}\label{t:seven}
+Let $K=-K\subset\R^4$ be a convex body that is not a parallelotope. Suppose that $\partial K$ contains $14$ distinct points $\pm x_0,\dots,\pm x_6$ any two of which are antipodal in $K$. Then $I(K)=14$, and seven opposite pairs of directions suffice.
+\end{theorem}
+
+\begin{theorem}\label{t:finite}
+Let $K=-K\subset\R^4$ be a convex body and let $S=-S\subset\partial K$ be finite.
+\begin{enumerate}
+\setlength{\itemsep}{1pt}
+\item If $|S|\le20$ and $K$ is not a parallelotope, then seven opposite pairs of directions illuminate $S$.
+\item If $|S|\le26$, then eight opposite pairs of directions illuminate $S$.
+\item If no direction illuminates three points of $S$, then eight opposite pairs of directions illuminate $S$, for any size of $S$.
+\end{enumerate}
+\end{theorem}
+
+If $S$ contains all vertices of a polytope $K$, directions that illuminate $S$ illuminate the whole boundary (Lemma~\ref{l:basic}(b)). This gives the following.
+
+\begin{corollary}\label{c:poly}
+A centrally symmetric $4$-polytope with at most $20$ vertices that is not a parallelotope has illumination number at most $14$. A centrally symmetric $4$-polytope with at most $26$ vertices has illumination number at most $16$.
+\end{corollary}
+
+The number $14$ is sharp: the convex hull of the cube $[-1,1]^4$ without two opposite vertices has $14$ vertices, and each needs its own direction. The polytope
+\[
+ [-1,1]^4\cap\{x:|x_1+x_2+2x_3+2x_4|\le4\}
+\]
+is another example, with $18$ vertices, of which $14$ are vertices of the cube. For a body that is not a polytope, Theorem~\ref{t:finite} says nothing about the rest of the boundary.
+
+\begin{theorem}\label{t:john}
+Let $B$ be the Euclidean unit ball in $\R^4$ and let $K$ be a convex body such that, for some unit vectors $u_i$ and weights $\lambda_i>0$ with $m\le5$,
+\[
+ B\subseteq K\subseteq\{x:|u_i\cdot x|\le1,\ 1\le i\le m\},\qquad \sum_{i=1}^m\lambda_iu_iu_i^{T}=I_4 .
+\]
+Then eight opposite pairs of directions illuminate $\partial K$, and $16$ translates of $\frac{1199}{1200}K$ cover $K$.
+\end{theorem}
+
+If $K=-K$ and the ellipsoid of largest volume in $K$ is $B$, John's theorem \cite{john,ball} gives such a system with $u_i\in\partial K\cap\partial B$ and $m\le10$. So the theorem treats the centrally symmetric bodies for which five pairs of contact points are enough.
+
+\begin{corollary}\label{c:facets}
+A centrally symmetric $4$-polytope with at most ten facets has illumination number at most $16$.
+\end{corollary}
+
+\begin{proof}
+Let $B$ be the ellipsoid of largest volume. A contact point $u$ of the polytope with $\partial B$ lies in a facet, whose hyperplane supports $B$ at $u$ and hence is $\{x:u\cdot x=1\}$. So different contact points lie in different facets, and there are at most five opposite pairs of them.
+\end{proof}
+
+A centrally symmetric counterexample to the conjecture in $\R^4$ would therefore have distance more than $2$ from the cube and at least six pairs in every John decomposition, and if it is a polytope, at least $28$ vertices and at least $12$ facets.
+
+\subsection*{Earlier work}
+
+In the plane the conjecture is due to Levi \cite{levi}. In dimension three Lassak \cite{lassak} proved it for centrally symmetric bodies, Papadoperakis \cite{papa} proved the bound $16$ for all bodies, and a recent preprint of Aiger, Har-Peled and \v Zu\v zi\'c \cite{ahz} proves the conjecture. In dimension four Prymak and Shepelska \cite{ps} proved $I(K)\le96$ for all convex bodies. For centrally symmetric bodies the bound $72$ of Arman, Bondarenko and Prymak \cite{abp} was lowered in a series of preprints to $32$ by Prymak \cite{prymak32} and to $22$ in a computer-generated note curated by Prymak \cite{prymak22}, which states that no person has verified it. This is the smallest general bound for centrally symmetric four-dimensional bodies that we found. The conjectured bound is known for bodies that are symmetric in all four coordinate hyperplanes, by Sun and Vritsiou \cite{sv}. For other classes see the survey of Bezdek and Khan \cite{bk}.
+
+\emph{Near the cube.} Livshyts and Tikhomirov \cite{lt} proved that in every dimension $d$ the bodies sufficiently close to the cube, other than parallelotopes, need at most $2^d-1$ directions. Peng and Wu \cite{pw} study centrally symmetric bodies in $\R^4$ in a frame where $Q$ is a circumscribed parallelotope of least volume. If $Q/\rho\subseteq K$ in such a frame, they obtain $16$ directions for $\rho<2$, and for $\rho\le2$ the $16$ diagonals of the cube and at most six further opposite pairs, hence $28$ directions, and they extend this to $\rho\le2+10^{-47}$. They also describe the supporting functionals that block a diagonal at $\rho=2$, perturb diagonals to break such ties, and use a compactness argument to go beyond $2$. We use the same three steps. What is new here is a choice of perturbations of the $16$ diagonals that needs no further directions (Lemma~\ref{l:orders}), and an argument that makes one size of the perturbation work on the whole boundary. It needs neither the condition on the volume nor symmetry.
+
+\emph{Finite sets.} Danzer and Gr\"unbaum \cite{dg} proved that a convex body in $\R^d$ has at most $2^d$ mutually antipodal points, with equality only for parallelotopes. Schejter \cite{schejter} proved that $2^d-1$ directions illuminate any $2^d+1$ boundary points of a convex body in $\R^d$ that is not a parallelotope, without symmetry, and earlier Guo, He, Zhang and Wu had the bound $2^d$ for polytopes with $2^d+1$ vertices, see \cite{schejter}. For $d=4$ this is $15$ directions for $17$ points. Theorem~\ref{t:finite} allows more points and gives fewer directions, but needs symmetry of the body and of the set. The use of the volume of $K+S$ and of graphs of jointly illuminated points is common to both. The special case of Theorem~\ref{t:seven} in which $K$ contains exactly $14$ vertices of a cube $Q\supseteq K$ is contained in \cite[Theorem~8]{schejter}. In dimension three Wu \cite{wu} proved that a body with five mutually antipodal points is a parallelepiped or needs at most seven directions.
+
+\emph{John position.} The proof of Theorem~\ref{t:john} follows the method of \cite{prymak22}, which covers an intersection of contact strips by open cylinders around lines through the origin. There a selection of three contacts and a quadratic inequality lead to eleven lines for all centrally symmetric bodies. We use all contacts, and for at most five of them eight lines are enough.
+
+We searched arXiv, Hexagon, Zenodo and the web in December 2026 and found no earlier proof of Theorems~\ref{t:half}--\ref{t:john}. Given how fast this subject moves at the moment, we may have missed something.
+
+\section{Bodies between a cube and its half}\label{s:half}
+
+\subsection{Supporting functionals}
+
+Let $K$ be a convex body with $0\in\inte K$ and let $P=K^\circ=\{f:f\cdot x\le1\text{ for all }x\in K\}$ be its polar, which is compact. We often describe a direction by its negative and say that the \emph{label} $y$ illuminates $x$ if the direction $-y$ does.
+
+\begin{lemma}\label{l:basic}
+Let $x\in\partial K$.
+\begin{enumerate}
+\setlength{\itemsep}{1pt}
+\item[(a)] The label $y$ illuminates $x$ if and only if $f\cdot y>0$ for every $f\in P$ with $f\cdot x=1$.
+\item[(b)] If $x=\sum_k\lambda_kx_k$ with $x_k\in K$, $\lambda_k\ge0$, $\sum\lambda_k=1$ and $\lambda_1>0$, then every direction that illuminates $x_1$ illuminates $x$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) If $x-ty\in\inte K$ with $t>0$ and $f\cdot x=1$, then $1-tf\cdot y<1$. Conversely, suppose that $x-t_ny\notin\inte K$ for a sequence $t_n\downarrow0$. There are $f_n\in P$ with $f_n\cdot(x-t_ny)\ge1$. Since $f_n\cdot x\le1$ we get $f_n\cdot y\le0$. A limit $f$ of a subsequence satisfies $f\in P$, $f\cdot x=1$ and $f\cdot y\le0$. If $x-ty\notin\inte K$ for all $t>0$, such a sequence exists.
+
+(b) If $x_1+tu\in\inte K$, then $x+\lambda_1tu=\lambda_1(x_1+tu)+\sum_{k\ge2}\lambda_kx_k\in\inte K$.
+\end{proof}
+
+\subsection{A lemma on orders}
+
+Let $Q=[-1,1]^4$, let $\frac12Q\subseteq K\subseteq Q$ and $P=K^\circ$. Coordinates are indexed by $\{1,2,3,4\}$. Since $\frac12Q\subseteq K$,
+\begin{equation}\label{e:two}
+ \|f\|_1\le2\qquad(f\in P).
+\end{equation}
+For $\sigma\in\{1,-1\}^4$, which we call a \emph{corner}, and a vector $v$ write $\sigma v$ for the coordinatewise product. For $i\ne j$ put
+\[
+ [ij]_\sigma=\sigma_ie_i+\sigma_je_j,\qquad [i\bar j]_\sigma=\sigma_ie_i-\sigma_je_j .
+\]
+These are the $24$ vectors $\pm e_i\pm e_j$ with $i\neq j$. Let $S$ be the set of those that lie in $K$ and $D$ the set of those that lie in $P$. Since $w\cdot w=2>1$ for each of them, $S\cap D=\emptyset$.
+
+An \emph{order} is a permutation $p=(p_0,p_1,p_2,p_3)$ of the four coordinates. We say that $i$ is earlier than $j$ if it comes first in $p$. A \emph{situation} $(F,Z,\tau)$ consists of two disjoint nonempty sets $F,Z$ of coordinates and signs $\tau_i$ for $i\notin Z$. A \emph{completion} is a corner $\sigma$ with $\sigma_i=\tau_i$ for $i\notin Z$. The situation is \emph{admissible} for $(S,D)$ if
+\begin{align}
+ &[ij]_\tau\notin D\quad\text{for all }i\in F,\ j\notin Z\cup\{i\},\quad\text{and}\label{e:h1}\\
+ &[ij]_\tau\in S\quad\text{if }F=\{i,j\}\text{ and }|Z|=2.\label{e:h2}
+\end{align}
+An order $p$ \emph{passes} at the completion $\sigma$ if the test in the following table holds.
+\begin{center}\small
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{@{}l@{\quad}l@{}}
+\hline
+Case & Test\\\hline
+(i)\ \ $F=\{i\}$, $Z=\{z\}$ & $i$ is earlier than $z$, or $[i\bar z]_\sigma\notin D$\\
+(ii)\ \ $|F|\ge2$, $Z=\{z\}$ & $z=p_3$, or: $z=p_2$ and ($p_3\notin F$ or $[p_3\bar z]_\sigma\notin D$)\\
+(iii)\ $F=\{i\}$, $|Z|\ge2$ & $i=p_0$, or: $i=p_1$ and ($p_0\notin Z$ or $[i\bar p_0]_\sigma\notin D$)\\
+(iv)\ $|F|=|Z|=2$ & $F=\{p_0,p_1\}$, or: $F=\{p_0,p_2\}$ and $[p_2\bar p_1]_\sigma\in S$\\\hline
+\end{tabular}
+\end{center}
+
+\begin{lemma}[computer-assisted]\label{l:orders}
+Let $S$ and $D$ be any two disjoint subsets of the $24$ vectors $\pm e_i\pm e_j$. One can assign an order $p^\sigma$ to each of the $16$ corners such that every admissible situation has a completion $\sigma$ at which $p^\sigma$ passes. If $S=-S$ and $D=-D$, one can do this with $p^{-\sigma}=p^\sigma$ for all $\sigma$.
+\end{lemma}
+
+The lemma speaks of all $3^{24}=282\,429\,536\,481$ pairs $(S,D)$, whether or not they come from a convex body. We explain in Section~\ref{s:orders} how this was checked.
+
+\subsection{How an order decides between two averages}
+
+Given orders $p^\sigma$ as in Lemma~\ref{l:orders} and $0<\delta<1$, let $v^\sigma\in\R^4$ be the vector with
+\[
+ v^\sigma_{p_0}=1+\delta,\qquad v^\sigma_{p_1}=1,\qquad v^\sigma_{p_2}=\delta,\qquad v^\sigma_{p_3}=0\qquad(p=p^\sigma).
+\]
+
+\begin{lemma}\label{l:compare}
+Let $\frac12Q\subseteq K\subseteq Q$. For all sufficiently small $\delta>0$ every admissible situation $(F,Z,\tau)$ has a completion $\sigma$ such that
+\[
+ \alpha\cdot v^\sigma>\beta\cdot v^\sigma
+\]
+for all probability vectors $\alpha$ supported on $F$ and $\beta$ supported on $Z$ with $\sigma(\alpha-\beta)\in P$.
+\end{lemma}
+
+\begin{proof}
+Take the completion $\sigma$ from Lemma~\ref{l:orders} and write $p=p^\sigma$, $v=v^\sigma$. The set $C$ of all pairs $(\alpha,\beta)$ as in the statement is compact. There are finitely many situations, so it is enough to find a suitable $\delta$ for each one.
+
+(i) Here $\alpha=e_i$ and $\beta=e_z$, so $\sigma(\alpha-\beta)=[i\bar z]_\sigma$. If this vector is not in $D$, then $C=\emptyset$. Otherwise $i$ is earlier than $z$ and $v_i>v_z$.
+
+(ii) Now $\beta=e_z$. If $z=p_3$, then $\beta\cdot v=0<\alpha\cdot v$. Let $z=p_2$, so $\beta\cdot v=\delta$. If $p_3\notin F$, then $\alpha\cdot v\ge1$. If $[p_3\bar z]_\sigma\notin D$, then $\alpha\ne e_{p_3}$ on $C$, so by compactness $\alpha_{p_0}+\alpha_{p_1}\ge c$ on $C$ with some $c>0$. Hence $\alpha\cdot v\ge c>\delta$ for $\delta<c$.
+
+(iii) Now $\alpha=e_i$. If $i=p_0$, then $\beta\cdot v\le1<1+\delta=\alpha\cdot v$. Let $i=p_1$, so $\alpha\cdot v=1$. If $p_0\notin Z$, then $\beta\cdot v\le\delta$. If $[i\bar p_0]_\sigma\notin D$, then $\beta\neq e_{p_0}$ on $C$, so $\beta_{p_0}\le1-c$ on $C$ with some $c>0$, and $\beta\cdot v\le(1-c)(1+\delta)+c\delta=1-c+\delta<1$ for $\delta<c$.
+
+(iv) If $F=\{p_0,p_1\}$, then $\alpha\cdot v\ge1>\delta\ge\beta\cdot v$. Otherwise $F=\{p_0,p_2\}$, $Z=\{p_1,p_3\}$ and $w=[p_2\bar p_1]_\sigma\in K$. As $\sigma(\alpha-\beta)\in P$,
+\[
+ 1\ge\sigma(\alpha-\beta)\cdot w=\alpha_{p_2}+\beta_{p_1}.
+\]
+Therefore $\alpha\cdot v=\alpha_{p_0}+\delta=1-\alpha_{p_2}+\delta\ge\beta_{p_1}+\delta=\beta\cdot v+\delta$.
+\end{proof}
+
+\subsection{One perturbation for the whole boundary}
+
+\begin{proof}[Proof of Theorem~\ref{t:half} for $\eta=0$]
+After a linear map $Q=[-1,1]^4$. Fix orders as in Lemma~\ref{l:orders}, with $p^{-\sigma}=p^\sigma$ if $K=-K$, and $\delta$ as in Lemma~\ref{l:compare}. For $\eps>0$ consider the $16$ labels
+\[
+ y_\sigma=\sigma(\one+\eps v^\sigma),\qquad \one=(1,1,1,1).
+\]
+If $K=-K$ they form eight opposite pairs. We claim that they illuminate $\partial K$ if $\eps$ is small enough. Suppose not. Then there are $\eps_n\downarrow0$ and $x_n\in\partial K$ such that $x_n$ is not illuminated by any of the $16$ labels for $\eps=\eps_n$. Pass to a subsequence such that for each $i$ the sign $\sgn x_{ni}\in\{1,0,-1\}$ does not depend on $n$, the points $x_n$ converge, and the ratios
+\[
+ (1-|x_{ni}|)/\eps_n,\qquad|x_{ni}|/\eps_n
+\]
+converge in $[0,\infty]$. Let $F$ be the set of the $i$ for which the first limit is finite, and $Z$ the set of those for which the second is finite. Then $|x_{ni}|\to1$ for $i\in F$ and $x_{ni}\to0$ for $i\in Z$, so $F\cap Z=\emptyset$. For $i\notin Z$ we have $x_{ni}\neq0$ for large $n$. Let $\tau_i$ be its sign.
+
+\emph{The situation is admissible, if $F$ and $Z$ are nonempty.} Let $i\in F$ and $j\notin Z\cup\{i\}$. Then $1-|x_{ni}|=O(\eps_n)$ while $|x_{nj}|/\eps_n\to\infty$, so $[ij]_\tau\cdot x_n=|x_{ni}|+|x_{nj}|>1$ for large $n$. Thus $[ij]_\tau\notin P$, which is \eqref{e:h1}. If $F=\{i,j\}$ and $|Z|=2$, then $x_n\to[ij]_\tau$, and this point lies in the closed set $K$. This is \eqref{e:h2}.
+
+\emph{Supports that block a label.} Let $\sigma$ be any completion of $\tau$. By Lemma~\ref{l:basic}(a) there are $f_n\in P$ with $f_n\cdot x_n=1$ and $f_n\cdot y_\sigma\le0$, where $\eps=\eps_n$. Let $a_n,b_n\ge0$ be the positive and negative parts of $\sigma f_n$, so $\sigma f_n=a_n-b_n$, and put $w_n=\sigma x_n$. Then $w_{ni}=|x_{ni}|$ for $i\notin Z$, and $|w_{ni}|=O(\eps_n)$ for $i\in Z$. Because $(a_n-b_n)\cdot w_n=1$,
+\begin{equation}\label{e:identity}
+ f_n\cdot\sigma=(2-\|f_n\|_1)+2\bigl(a_n\cdot(\one-w_n)+b_n\cdot w_n\bigr).
+\end{equation}
+By \eqref{e:two} the first bracket is nonnegative. All products in the second are nonnegative except possibly $b_{ni}w_{ni}$ with $i\in Z$, and these are $O(\eps_n)$. On the other hand $f_n\cdot\sigma\le-\eps_nf_n\cdot\sigma v^\sigma=O(\eps_n)$. Hence $f_n\cdot\sigma=O(\eps_n)$, and $2-\|f_n\|_1$ and each of the products $a_{ni}(1-w_{ni})$, $b_{ni}w_{ni}$ are $O(\eps_n)$.
+
+Pass to a subsequence with $a_n\to\alpha$ and $b_n\to\beta$. Since $\|f_n\|_1\to2$ and $f_n\cdot\sigma\to0$, both $\alpha$ and $\beta$ are probability vectors. If $i\notin F$, then $(1-w_{ni})/\eps_n\to\infty$, so $\alpha_i=0$. If $i\notin Z$, then $w_{ni}/\eps_n\to\infty$, so $\beta_i=0$. So $\alpha$ is supported on $F$ and $\beta$ on $Z$, and neither set is empty. The set $P$ is closed, so $\sigma(\alpha-\beta)\in P$.
+
+\emph{The contradiction.} As $x_n\in K$,
+\begin{equation}\label{e:limit}
+ \alpha\cdot(\one-w_n)+\beta\cdot w_n=1-\sigma(\alpha-\beta)\cdot x_n\ge0 .
+\end{equation}
+In \eqref{e:identity} drop the nonnegative terms $2-\|f_n\|_1$, $a_{ni}(1-w_{ni})$ for $i\notin F$ and $b_{ni}w_{ni}$ for $i\notin Z$. For $i\in F$ the numbers $(1-w_{ni})/\eps_n$ are bounded, and for $i\in Z$ the numbers $w_{ni}/\eps_n$ are. So replacing $a_n,b_n$ by $\alpha,\beta$ in the remaining terms changes them by $o(\eps_n)$. With \eqref{e:limit} this gives $f_n\cdot\sigma\ge-o(\eps_n)$. Now
+\[
+ 0\ge\frac{f_n\cdot y_\sigma}{\eps_n}=\frac{f_n\cdot\sigma}{\eps_n}+(a_n-b_n)\cdot v^\sigma
+\]
+yields $(\alpha-\beta)\cdot v^\sigma\le0$ in the limit. This holds for every completion $\sigma$ of $\tau$, with $\alpha,\beta$ depending on $\sigma$. For the completion in Lemma~\ref{l:compare} it is false.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{t:half}]
+Suppose there is no such $\eta$. Then there are bodies $K_n$ with $(2+\frac1n)^{-1}Q\subseteq K_n\subseteq Q$ and $Q=[-1,1]^4$ that violate the conclusion. By Blaschke's selection theorem a subsequence converges to a convex body $K$ with $\frac12Q\subseteq K\subseteq Q$, and $K=-K$ if all $K_n$ are symmetric. Let $Y$ be a set of $16$ labels that illuminates $\partial K$, in opposite pairs in the symmetric case. For each $n$ there is $x_n\in\partial K_n$ that no $y\in Y$ illuminates in $K_n$, and thus there are $f_n^y\in K_n^\circ$ with $f^y_n\cdot x_n=1$ and $f_n^y\cdot y\le0$. All these vectors are bounded. Along a subsequence $x_n\to x\in K$ and $f_n^y\to f^y\in K^\circ$ with $f^y\cdot x=1$ and $f^y\cdot y\le0$. So $x\in\partial K$ and no label in $Y$ illuminates $x$, a contradiction.
+
+If $K=-K$ has Banach--Mazur distance at most $2+\eta$ from the cube, then after a linear map $a+\frac1{2+\eta}Q\subseteq K\subseteq b+Q$ for some $a,b$. Averaging with the negatives gives $\frac1{2+\eta}Q\subseteq K\subseteq Q$.
+\end{proof}
+
+\emph{Distance less than two.} Let $\rho<2$ and $\frac1\rho[-1,1]^d\subseteq K\subseteq[-1,1]^d$. For $x\in\partial K$ choose $\sigma$ with $\sigma_ix_i=|x_i|$. If $f\in K^\circ$ and $f\cdot x=1$, then \eqref{e:identity} with $w=\sigma x\ge0$ gives $f\cdot\sigma\ge2-\|f\|_1\ge2-\rho>0$. So the $2^d$ diagonals illuminate $K$. In dimension four this was noted in \cite{pw}.
+
+\subsection{The computation for Lemma~\ref{l:orders}}\label{s:orders}
+
+\emph{What is enumerated.} The lemma depends on $K$ only through the pair $(S,D)$. A pair is a colouring of the $24$ vectors by three colours: in $S$, in $D$, or in neither. The strict and weak inequalities of the geometric argument enter only through the definitions of $S$ and $D$. Both $K$ and $P$ are closed, and a vector on the boundary of $K$ or $P$ belongs to it. So every body gives exactly one colouring, and no case is left out by a tie. All $3^{24}$ colourings are treated, including those that no body realizes.
+
+\emph{Whole families at once.} Suppose only some vectors have been coloured. Let $D_0,S_0$ be the sets coloured so far and let $U$ be the set of the other vectors. A choice of $16$ orders is accepted for all $3^{|U|}$ colourings that extend $(S_0,D_0)$ if every situation that satisfies
+\[
+ [ij]_\tau\notin D_0\text{ in \eqref{e:h1}},\qquad[ij]_\tau\in S_0\cup U\text{ in \eqref{e:h2}}
+\]
+has a completion at which the test in the table holds with ``$\notin D$'' replaced by ``$\notin D_0\cup U$'' and ``$\in S$'' by ``$\in S_0$''. Each situation admissible for some extension is among those considered, and a test passed in this sense is passed for every extension. If the program finds no acceptable choice within a fixed number of steps, it colours one more vector in all three ways and treats the three families separately. For a completely coloured set it must find a choice, or it stops with an error. The search may miss a choice. That costs time but does not affect correctness, since every choice that is used is tested directly against the table for all situations.
+
+\emph{Two implementations.} The program \texttt{orders.cpp} works through the whole tree, without use of symmetry. It accepted $3\,224\,263$ families, whose sizes add up to exactly $3^{24}$. It also checks all $3^{12}=531\,441$ colourings with $S=-S$ and $D=-D$ separately, with one order for each opposite pair of corners. The program \texttt{families.cpp} was written separately, by another AI system. It uses the eight symmetries of the four vectors $\pm e_1\pm e_2$, the same for $\pm e_3\pm e_4$, and the exchange of these two groups, to reduce the $3^8$ colourings of the eight vectors to $231$. It accepted $257\,373$ families. A second program, \texttt{audit.cpp}, repeats its search, tests a different choice of orders with separately written tests, computes the size of each symmetry class from all $3^8$ colourings, and finds the total $282\,429\,536\,481$ again. Similarly \texttt{symmetric.py} checks the symmetric case on $4122$ representatives of the $531\,441$ colourings.
+
+\emph{A test on examples.} The program \texttt{bodies.py} takes $400$ pseudo-random polytopes $K$ with $\frac12Q\subseteq K\subseteq Q$, cut out of $Q$ by half-spaces $f\cdot x\le1$ with $\|f\|_1=2$. For each it computes $S$ and $D$ and the orders, and checks in rational arithmetic, with $\delta=10^{-2}$ and $\eps=10^{-5}$, that the $16$ perturbed diagonals illuminate all vertices. They do in all cases. For $35$ of these bodies the unperturbed diagonals do not suffice.
+
+\section{Seven pairs of antipodal points}\label{s:seven}
+
+In this section and the next $K=-K\subset\R^4$ is a convex body, $U=\inte K$, and $|\cdot|$ is volume. Supporting functionals $f$ are normalized by $\max_Kf=1$, so $|f|\le1$ on $K$ and $|f|<1$ on $U$. We call a finite set of boundary points \emph{joint} if one direction illuminates all of its points. We use the following facts.
+
+\begin{lemma}\label{l:joint}
+Let $T\subset\partial K$ be finite.
+\begin{enumerate}
+\setlength{\itemsep}{1pt}
+\item[(a)] $T$ is joint if and only if the open translates $U+x$, $x\in T$, have a common point.
+\item[(b)] Two distinct points $x,y\in\partial K$ are antipodal in $K$ if and only if $\{x,y\}$ is not joint. In that case there is a functional $f$ with $f(x)=1$, $f(y)=-1$ and $|f|\le1$ on $K$.
+\item[(c)] If $E$ is a linear subspace of dimension $r$, then $E\cap\partial K$ contains at most $2^r$ mutually antipodal points.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) If $x+tu\in U$ for each $x\in T$ with some $t=t_x>0$, convexity allows us to take the same small $t$ for all $x$. By symmetry $x+tu\in U$ is the same as $-tu\in U+x$. Conversely, let $q\in U+x$ for all $x\in T$. Then $x-q\in U$, and $q\ne0$ because $x\notin U$.
+(b) By (a), $\{x,y\}$ is joint if and only if $x-y\in U-U=2U$. If $x-y\notin2U$, there is a functional $f$ with $f(x-y)\ge2$ and $|f|\le1$ on $K$, so $f(x)=1$ and $f(y)=-1$. If $x,y$ lie on distinct parallel supporting hyperplanes, these are $\{f=1\}$ and $\{f=-1\}$ for some $f$, and $f(x-y)=2$ is not attained on $2U$.
+(c) The antipodal points remain antipodal in $K\cap E$, by restriction of $f$. The translates of the relative interior of $K\cap E$ by these points are disjoint and lie in $2(K\cap E)$. Compare volumes in $E$. This is the argument of Danzer and Gr\"unbaum \cite{dg}.
+\end{proof}
+
+By (b), $x$ and $-x$ are always antipodal, and a joint set never contains both.
+
+\subsection{Linear relations}
+
+Let $\pm x_0,\dots,\pm x_6$ be as in Theorem~\ref{t:seven}. After removal of any two of the seven pairs there are ten mutually antipodal points left. By Lemma~\ref{l:joint}(c) they are not contained in a three-dimensional subspace. So
+\begin{equation}\label{e:span}
+ \text{any five of }x_0,\dots,x_6\text{ span }\R^4 .
+\end{equation}
+Let $X$ be the $4\times7$ matrix with columns $x_i$. Its kernel has dimension three. Let $G$ be a $7\times3$ matrix whose columns form a basis of $\ker X$ and let $g_0,\dots,g_6\in\R^3$ be its rows. The $g_i$ span $\R^3$, and any two of them are linearly independent. Indeed otherwise there would be a vector $c\ne0$ supported on two indices with $c^TG=0$. Then $c\in(\ker X)^\perp=\im X^T$, so $c$ lists the values $\varphi(x_h)$ of a nonzero linear functional $\varphi$ that vanishes on five of the $x_h$, against \eqref{e:span}.
+
+For all $v\in\ker X$ and $i\ne j$ we have
+\begin{equation}\label{e:balance}
+ |v_i|+|v_j|\le\sum_{h\ne i,j}|v_h| .
+\end{equation}
+To see this choose signs $s_i,s_j$ with $s_iv_i=|v_i|$ and $s_jv_j=|v_j|$. The points $s_ix_i$ and $-s_jx_j$ are antipodal, so there is $f$ with $f(x_i)=s_i$, $f(x_j)=s_j$ and $|f(x_h)|\le1$ for all $h$. Apply $f$ to $\sum_hv_hx_h=0$. If $v\in\ker X$ is supported on three indices, \eqref{e:balance} for the three pairs of them gives $v=0$.
+
+Write $[a,b,c]$ for the determinant of $g_a,g_b,g_c$. Fix $i$ and let $z$ run through the images of the other six vectors $g_h$ in the plane $\R^3/\R g_i$. They are nonzero. We fix an orientation of the plane and write $[z,z']$ for its area form. Change signs and order the six vectors as $z_0,\dots,z_5$ such that their angles satisfy $\theta_0\le\theta_1\le\dots\le\theta_5\le\theta_0+\pi$, and put $z_{j+6}=-z_j$. Then $[z_j,z_{j+k}]\ge0$ for all $j$ and $0\le k\le6$.
+
+\begin{lemma}\label{l:alternate}
+For each $i$ and each such choice of signs and order, $z_0-z_2+z_4=0$ and $z_1-z_3+z_5=0$.
+\end{lemma}
+
+\begin{proof}
+The values of a linear functional of $\R^3/\R g_i$ on the $g_h$ form a vector in $\im G=\ker X$. Three of the $z_j$ with $0\leq j\leq5$ never lie on one line: a nonzero functional that vanishes there would give a nonzero vector in $\ker X$ with at most three nonzero entries, as its $i$-th entry is $0$ too. Apply \eqref{e:balance} to the functional $[z_j,\cdot\,]$, once for the entries of $z_{j+3},z_{j+2}$ and once for those of $z_{j+3},z_{j+4}$. This gives
+\[
+ [z_j,\ z_{j+1}-z_{j+3}+z_{j+5}]\ \ge\ \bigl|[z_j,\ z_{j+2}-z_{j+4}]\bigr|\ \ge\ 0 .
+\]
+Put $w=z_1-z_3+z_5$. For $j=0,2,4$ the vector $z_{j+1}-z_{j+3}+z_{j+5}$ is $w,-w,w$. So $[z_0,w]\ge0$, $[z_2,w]\le0$ and $[z_4,w]\ge0$. The angles from $z_0$ to $z_2$, from $z_2$ to $z_4$ and from $z_4$ to $z_6=-z_0$ add up to $\pi$. None of them is $0$, since three consecutive vectors do not lie on one line. So $z_0,z_4$ are independent and $z_2$ is a combination of them with positive coefficients. It follows that $[z_0,w]=[z_2,w]=[z_4,w]=0$ and $w=0$. For $w'=z_0-z_2+z_4$ use $j=1,3,5$ in the same way, where the vectors are $-w',w',-w'$ and the angles from $z_1$ to $z_3$, $z_5$ and $z_7=-z_1$ occur.
+\end{proof}
+
+\subsection{A finite calculation}
+
+\begin{lemma}[computer-assisted]\label{l:rigid}
+After a linear change of coordinates and a change of signs and names of the $x_i$, the $14$ points $\pm x_i$ are the points $(s,1)$ and $(s,-1)$ for the six $s\in\{1,-1\}^3$ other than $\pm q$, where $q=(1,1,1)$, and two points $(q,a)$ and $(-q,-a)$ with $-1\le a\le1$.
+\end{lemma}
+
+\begin{proof}
+We first describe the finitely many possible sign patterns of the determinants. Move the $g_h$ slightly so that all determinants $[a,b,c]$ with distinct $a,b,c$ are nonzero and those that were nonzero keep their signs. By a change of names and signs, which we also apply to the $x_h$ and the original $g_h$, we can achieve that the moved vectors satisfy $[0,i,j]>0$ for $1\le i<j\le6$. Let $s_{abc}=\pm1$ be the signs of the moved determinants for $a<b<c$, and let $r_{abc}\ge0$ be the absolute values of the original ones. Then $[a,b,c]=s_{abc}r_{abc}$ for the original vectors.
+
+In suitable coordinates the moved $g_0$ is $(0,0,1)$, and the moved $g_i$ are positive multiples of $(1,t_i,u_i)$ with $t_1<\dots<t_6$. So $s_{ijk}$ for $1\le i<j<k\le6$ is the orientation of three points $(t,u)$ in the plane. For four points $i<j<k<l$ the list $s_{ijk},s_{ijl},s_{ikl},s_{jkl}$ has at most one change of sign. Indeed we may subtract an affine function of $t$ such that $u_i=u_l=0$. Then $s_{ijl}=-\sgn u_j$ and $s_{ikl}=-\sgn u_k$. If $u_j,u_k$ have opposite signs, then $s_{ijk}=s_{ijl}$ and $s_{jkl}=s_{ikl}$. If they have the same sign, then $s_{ijk}$ and $s_{jkl}$ cannot both differ from $s_{ijl}=s_{ikl}$, since a polygonal line through four points that starts and ends at height $0$ and is, say, positive in between, cannot be convex at both inner points. There are $908$ lists of $20$ signs with this property for all $15$ quadruples.
+
+For each of these $908$ lists and each $i$ the signs determine the order and the signs of the moved vectors in $\R^3/\R g_i$ with increasing angles. In the limit this is an admissible choice for the original vectors in Lemma~\ref{l:alternate}, also when some determinants vanish. Taking the area form of the two identities of the lemma with each of the six vectors $z_j$ gives $7\cdot2\cdot6=84$ homogeneous linear equations for the $35$ numbers $r_{abc}\ge0$, which are not all zero. Exact elimination shows that the solutions $r\geq0$ form
+\[
+ \{0\}\text{ in }572\text{ cases},\qquad\text{one ray in }224\text{ cases},\qquad\text{a cone spanned by two rays in }112\text{ cases}.
+\]
+When the solution space has dimension two, each extreme ray has an entry $0$ at a position that does not vanish identically, so all extreme rays are found by trying the $35$ positions.
+
+A vector $v\in\R^7$ lies in $\im X^T$, that is, $v_h=\varphi(x_h)$ for a linear functional $\varphi$, if and only if $v^TG=0$, and hence if and only if
+\begin{equation}\label{e:row}
+ \sum_hv_h[i,j,h]=0\qquad\text{for all }i,j .
+\end{equation}
+Let $L$ and $R$ be the two extreme rays, $L=R$ if there is one. Up to a factor, $r=(1-t)L+tR$ with $0\le t\le1$. The program verifies the following in each of the $336$ cases with $r\ne0$. There are three vectors $v^1,v^2,v^3\in\{1,-1\}^7$ that satisfy \eqref{e:row} both for $L$ and for $R$, and hence for $r$. Their seven columns $(v^1_h,v^2_h,v^3_h)$, taken up to sign, represent the four opposite pairs of $\{1,-1\}^3$ with multiplicities $1,2,2,2$. Further there are $v,w\in\{1,-1\}^7$ that satisfy \eqref{e:row} for $L$ and for $R$, respectively, and are equal except possibly at the index with multiplicity $1$, such that $(1-t)v+tw$ satisfies \eqref{e:row} for $r$ and all $t$. This last condition is quadratic in $t$, so three values of $t$ suffice, or the vanishing of the mixed term. Finally, if two columns agree up to sign and are given equal signs, the corresponding entries of $v$ are opposite.
+
+The four functionals $\varphi$ with values $v^1,v^2,v^3$ and $(1-t)v+tw$ are linearly independent. In the coordinates they define, with signs of coordinates chosen such that the simple column is $\pm q$, the points are as stated.
+\end{proof}
+
+The calculation was done twice, by \texttt{rigidity.py} and by the separately written \texttt{seven.py}, which lists the $908$ patterns from all $2^{20}$ sign lists and uses another elimination and another form of the final test.
+
+\subsection{The body and its illumination}
+
+\begin{proof}[Proof of Theorem~\ref{t:seven}]
+No two of the $14$ points are joint, so $I(K)\ge14$. For the upper bound use the coordinates of Lemma~\ref{l:rigid} and write points as $(y,h)$ with $y\in\R^3$. Let
+\[
+ C=\conv\bigl(\{1,-1\}^3\setminus\{q,-q\}\bigr)=\{y\in[-1,1]^3:|y_1+y_2+y_3|\le1\}.
+\]
+Then $C\times[-1,1]\subseteq K$, and $0\in\inte C$.
+
+\emph{$K\subseteq[-1,1]^4$.} Take $s\in\{1,-1\}^3\setminus\{q,-q\}$. The points $(s,1)$ and $(s,-1)=-(-s,1)$ are antipodal. So there is $f$ with $|f|\le1$ on $K$ and $f(s,1)=f(-s,1)=1$. Then $f=1$ at the midpoint $(0,1)$, which is a relative interior point of $C\times\{1\}\subseteq K$. Hence $f$ is constant on $C\times\{1\}$, $f(y,h)=h$, and $|h|\le1$ on $K$. Next, $(1,1,-1,1)$ and $(-1,1,-1,1)=-(1,-1,1,-1)$ are among the points and antipodal. So there is $f$ with $|f|\le1$ on $K$ that is $1$ at $(1,1,-1,1)$ and $(1,-1,1,-1)$, and hence at their midpoint $(1,0,0,0)$. Consider the convex hull of the given points with $y_1=1$. It is spanned by the vertical segments of height $[-1,1]$ over $(1,1,-1)$, $(1,-1,1)$, $(1,-1,-1)$ and the point $(q,a)$. It has dimension three, and $(1,0,0,0)$ is the average of $(q,a)$ and of the three points of height $-a/3$ over the other corners, which are relative interior points of the segments. So $(1,0,0,0)$ is a relative interior point of this hull, $f(y,h)=y_1$, and $|y_1|\le1$ on $K$. The same holds for $y_2,y_3$ by permutation.
+
+\emph{Caps.} Let $k\in\{3,4\}$, $q=(1,\dots,1)\in\R^k$ and $C_k=\conv(\{1,-1\}^k\setminus\{q,-q\})=[-1,1]^k\cap\{|\sum y_i|\le k-2\}$. For $0<\theta<1$ and each vertex $c$ of $C_k$ let $d(c)$ be the vector with entries $-c_i$, except that the entry is $-\theta c_i$ if changing the sign of $c_i$ gives $q$ or $-q$. Then $d(-c)=-d(c)$. We claim: \emph{if $E\subset[-1,1]^k$ is compact and $q,-q\notin E$, then for small $\theta$ each point of $E$ is moved into $\inte C_k$ by a positive multiple, bounded in terms of $E$ and $\theta$, of one of the $d(c)$.}
+
+For $y\in[-1,1]^k$ write $D(y)=\sum_i(1-y_i)$. Then $C_k$ is given in the cube by $2\le D\le2k-2$. At a vertex $c$ the inequality $D\ge2$ is an equality only if $c$ is a neighbour of $q$, and then $D$ increases along $d(c)$ at the rate $k-1-\theta>0$. The other inequality is symmetric, and both cannot be equalities at $c$ since $k\ge3$. So $d(c)$ moves $c$ into $\inte C_k$. By Lemma~\ref{l:basic}(b) the $d(c)$ move every point of $C_k$ into $\inte C_k$, with bounded steps. Now let $y\in E$ with $D(y)<2$, and let $1-y_j$ be the largest of the numbers $1-y_i$. It is at least some $\kappa>0$ that depends only on $E$. Take the vertex $c$ with $c_j=-1$ and other entries $1$. Along $d(c)$ the number $1-y_j$ decreases at the rate $\theta$, and the others increase at the rate $1$. So $D$ reaches $2$ after a time less than $2/(k-1-\theta)<2$. For $\theta<\kappa/2$ all $1-y_i$ are positive at that time. As they add up to $2$, they are also less than $2$. A slightly longer step leads into $\inte C_k$. The case $D(y)>2k-2$ is symmetric. Arguments of this kind occur in \cite[Proposition~7.1]{wu} and \cite[Theorems~6 and 8]{schejter}.
+
+\emph{End of the proof.} Suppose first that $K$ contains a vertex of $[-1,1]^4$ other than the twelve vertices $(s,\pm1)$. Then by symmetry it contains at least $14$ vertices. It is not the cube, so exactly two opposite vertices are missing. After sign changes these are $\pm(1,1,1,1)$, and the claim for $k=4$ and $E=K$ gives $14$ directions in opposite pairs.
+
+Otherwise the points $(q,1),(q,-1)$ and their negatives are not in $K$, and the fibres of $K$ over $q$ and $-q$ have heights strictly between $-1$ and $1$. The directions $-(q,0)$ and $(q,0)$ move the points of these fibres into $\inte C\times(-1,1)\subseteq U$. They also illuminate all points of $\partial K$ in an open neighbourhood of the two fibres. The rest of $\partial K$ is compact, and its projection $E$ to $[-1,1]^3$ is compact and contains neither $q$ nor $-q$. Use the claim for $k=3$ and replace each of the six directions $d(c)$ by the two directions $(d(c),\eps)$ and $(d(c),-\eps)$. The steps are bounded. So for small $\eps$ and the sign that moves the height towards $0$, the height ends up in $(-1,1)$ and the point in $\inte C\times(-1,1)\subseteq U$. These are $2+12=14$ directions in opposite pairs.
+\end{proof}
+
+\section{Finite symmetric sets}\label{s:finite}
+
+We keep the notation of Section~\ref{s:seven}. Let $S=-S\subset\partial K$ be finite. The word \emph{pair} means a set $\{x,-x\}\subset S$. A set of pairs is joint if one can choose a point from each pair such that the chosen points are joint. A direction $u$ for them together with $-u$ illuminates all points of these pairs. So we count \emph{lines}, that is, opposite pairs of directions. A joint set of three points comes from three different pairs.
+
+\subsection{Volumes when no three points are joint}
+
+Let $T$ be a set of $k$ pairs, regarded also as a set of $2k$ points, and put $v(T)=|K+T|/|K|$.
+
+\begin{lemma}\label{l:volume}
+If no three points of $T$ are joint, then $v(T)\ge k$. For $k\in\{1,3,5\}$ even $v(T)\ge k+1$.
+\end{lemma}
+
+\begin{proof}
+By Lemma~\ref{l:joint}(a) no point lies in three of the $2k$ open translates $U+x$. This gives $|K+T|\ge\frac12\cdot2k|K|$. Moreover $|K+T|=2k|K|-\omega$, where $\omega$ is the sum of the volumes of the pairwise intersections of these translates.
+
+For $p\in U$ let $\Gamma_p$ be the graph on the $2k$ points in which $a$ and $b$ are joined if $b\ne\pm a$ and $p-a-b\in U$. It is a matching: if $a$ were joined to $b$ and $c$, the vector $p-a$ would move $a,-b,-c$ into $U$, and these three points would be joint. Integrating the number of edges over $p\in U$ gives
+\[
+ \sum_{\{a,b\},\,b\ne\pm a}|U\cap(U+a+b)|=\sum_{\{a,b\},\,b\ne\pm a}|(U+a)\cap(U+b)|=\omega ,
+\]
+where we replaced $b$ by $-b$ in the sum over ordered pairs, and used that opposite translates are disjoint. If $\Gamma_p$ is never a perfect matching, then $\omega\le(k-1)|K|$, which is the claim for odd $k$. So it remains to exclude perfect matchings for $k=1,3,5$. For $k=1$ there are no edges.
+
+Suppose that $\Gamma_p$ is a perfect matching. Identifying opposite points turns it into a multigraph on the $k$ pairs without loops in which every degree is two. This is a union of cycles, where a double edge is a cycle of length two. As $k$ is odd and at most $5$, there is a cycle of length $3$ or $5$. Go around it, and let $x_i$ be the point of the $i$-th pair that lies on the edge from the previous pair. Then $-x_i$ and $x_{i+1}$ are joined, so with indices modulo the length of the cycle
+\[
+ p+x_i-x_{i+1}\in U .
+\]
+Let $f$ be a functional with $|f|\le1$ on $K$ and $f(x_i)=1$. Since $|f|<1$ on $U$, the relations for $i$ and $i-1$ give
+\begin{equation}\label{e:cycle}
+ -f(x_{i-1})<f(p)<f(x_{i+1}).
+\end{equation}
+In particular $f(x_{i-1}+x_{i+1})>0$.
+
+\emph{Length three.} Then $f(x_1+x_2+x_3)>0$ for every such $f$ and $i$. By Lemma~\ref{l:basic}(a) the direction $-(x_1+x_2+x_3)$ illuminates $x_1,x_2,x_3$, a contradiction.
+
+\emph{Length five.} Suppose that $x_{i-1}$ and $x_{i+1}$ are not antipodal for some $i$. Then $-(x_{i-1}+x_{i+1})$ illuminates $x_{i-1}$ and $x_{i+1}$, because $f(x_{i-1})=1$ implies $f(x_{i+1})>-1$ and vice versa. By \eqref{e:cycle} it also illuminates $x_i$, a contradiction. Hence for each $i$ there is $h_i$ with $|h_i|\le1$ on $K$, $h_i(x_{i-1})=1$ and $h_i(x_{i+1})=-1$. Now \eqref{e:cycle} at the index $i-1$ for $h_i$ and at the index $i+1$ for $-h_i$ gives $h_i(p)<h_i(x_i)$ and $h_i(p)<-h_i(x_i)$. So
+\[
+ h_i(p)=-t,\qquad |h_i(x_i)|<t<1 .
+\]
+Put $v_j=x_j-x_{j+1}$, so that $\sum_jv_j=0$. The values of $h_i$ on $v_{i-1},v_i,v_{i+1},v_{i+2},v_{i+3}$ are $a,b,-c,-d,-e$ with
+\begin{equation}\label{e:five}
+ a+b=c+d+e=2,\qquad 0<c,d,e<1-t<m:=\min(a,b).
+\end{equation}
+Indeed $a,b=1\mp h_i(x_i)$. As $p+v_j\in U$ we have $h_i(v_j)>-1+t$, so $c,d,e<1-t$. Their sum is $2$, so each of them exceeds $2-2(1-t)>0$. Also $m\le1$.
+
+We claim that for real numbers $q_1,\dots,q_5$ that are not all equal there is an $i$ with $h_i(\sum_jq_jv_j)>0$. Choose $i$ such that $q_{i-1}+q_i$ is the largest sum of two cyclically adjacent numbers. Let $A\ge B$ be these two numbers in order and $C\ge D\ge E$ the other three. Then $q_{i+1}\le q_{i-1}$ and $q_{i-2}\le q_i$ by the choice of $i$. The two numbers $C,D$ are either adjacent or equal to $q_{i+1},q_{i-2}$ in some order, so $C+D\le A+B$. Also $E\le\min(q_{i+1},q_{i-2})\le B$. By \eqref{e:five}
+\begin{align*}
+ h_i\Bigl(\sum_jq_jv_j\Bigr)&\ge m(A+B)+(2-2m)B-\bigl(m(C+D)+(2-2m)E\bigr)\\
+ &=m(A+B-C-D)+(2-2m)(B-E)\ge0 .
+\end{align*}
+For the three negative terms we used that the weights add up to $2$ and that those of $C$ and $D$ are less than $m$. So the first inequality is strict if $C>E$. If $C=D=E$, the left side equals $aq_{i-1}+bq_i-2E$ with $q_{i-1},q_i\ge B\ge E$, and it is positive unless all $q_j$ are equal. This proves the claim.
+
+So the only linear relations between $v_1,\dots,v_5$ are the multiples of $\sum v_j=0$, and the $v_j$ span $\R^4$. Write $p=\sum_jq_jv_j$. The $q_j$ are not all equal, since $p\ne0$ by $h_1(p)<0$. The claim gives an $i$ with $h_i(p)>0$, but $h_i(p)<0$ for all $i$.
+\end{proof}
+
+\subsection{Matchings of pairs}
+
+Let $S$ consist of $n$ pairs, and let $\Gamma$ be the graph on these pairs in which two pairs are joined if they are joint. If $\nu$ is the size of a largest matching of $\Gamma$, then $n-\nu$ lines illuminate $S$. If $n-\nu\ge b$, the Tutte--Berge formula \cite{berge} gives a set of $t$ pairs whose removal leaves a graph with $o$ components of odd size and
+\begin{equation}\label{e:tb}
+ n-t+o\ge2b ,
+\end{equation}
+since $n-2\nu=\max(o-t)$. Open translates $U+x$, $U+y$ with $x,y$ in different components are disjoint. All translates lie in $2K$ and $|2K|=16|K|$. So if $S'$ is the set of the remaining points and $T_1,T_2,\dots$ are the components,
+\begin{equation}\label{e:sum}
+ \sum_cv(T_c)=v(S')\le16 .
+\end{equation}
+If equality holds, then $K+S'=2K$, since $K+S'$ is closed. In this case every extreme point $x$ of $K$ belongs to $S'$: write $2x=y+s$ with $y\in K$, $s\in S'$, then $y=s=x$. In particular $K$ is then a polytope. Moreover only the translate $K+x$ contains $2x$, so
+\begin{equation}\label{e:once}
+ \text{near }2x\text{ the set }2K\text{ is covered by }K+x\text{ alone.}
+\end{equation}
+
+\begin{proof}[Proof of Theorem~\ref{t:finite}(3)]
+Suppose that no three points of $S$ are joint and that eight lines do not suffice. By Lemma~\ref{l:volume}, $n\le v(S)\le16$. If $n=16$, then $K+S=2K$ and almost every point of $2K$ is covered exactly twice, against \eqref{e:once}. So $n\le15$. Apply \eqref{e:tb} with $b=9$. Let $\ell$ be the number of odd components with at least seven pairs. As $n\le15$ we have $\ell\le2$. By Lemma~\ref{l:volume}
+\[
+ \sum_cv(T_c)\ge(n-t)+(o-\ell)\ge18-\ell\ge16 .
+\]
+By \eqref{e:sum} equality holds everywhere. So $\ell=2$, $K+S'=2K$, and a component $T$ with $k\ge7$ pairs has $v(T)=k$. This component contains a vertex of $K$. Indeed let $x$ be one of its points and write $x$ as a convex combination of vertices of $K$ with positive weights. Let $y$ be one of these vertices. By Lemma~\ref{l:basic}(b), $x$ and $y$ are equal or joint, and $y\in S'$, so $y$ lies in the same component. By \eqref{e:once} the translates by the points of $T$ cover a nonempty open set near $2y$ only once, and they cover no point more than twice up to measure zero. So $v(T)>k$, a contradiction.
+\end{proof}
+
+\subsection{Ten pairs}
+
+We now prove part (1) of the theorem, first without joint triples.
+
+\begin{lemma}\label{l:ten}
+Let $K$ be no parallelotope, let $S$ consist of ten pairs and suppose that no three points of $S$ are joint. Then seven lines illuminate $S$.
+\end{lemma}
+
+\begin{proof}
+Suppose not. By \eqref{e:tb} with $b=8$ and $n=10$ we have $o\ge6+t$. If $o'$ of the odd components have more than one pair, then $10-t\ge o+2o'$, so $o'\le2-t$, and at least $o-o'\ge4+2t\ge4$ components consist of one pair. No odd component has more than $10-t-(o-1)\le5$ pairs. By Lemma~\ref{l:volume}, $\sum_cv(T_c)\ge(10-t)+o\ge16$. So equality holds in \eqref{e:sum}, $K+S'=2K$, and $K$ is a polytope. Let $N\subseteq S'$ be the set of the points in components with one pair. We have $|N|\ge8$, and the open translate $U+x$ of a point $x\in N$ is disjoint from $U+y$ for all $y\in S'\setminus\{x\}$. In particular the points of $N$ are mutually antipodal.
+
+\emph{Every facet functional $f$ has $|f(x)|=1$ for all $x\in N$.} Here $\{f=1\}$ contains a facet of $K$ and $|f|\le1$ on $K$. Suppose that $|f(x)|<1$ and let $g$ be a point in the relative interior of the facet $K\cap\{f=1\}$. If $x+g$ were a boundary point of $2K$, a functional supporting $K$ at $\frac12(x+g)$ would be $1$ at $x$ and at $g$. It would then be $f$, but $f(x)<1$. So $x+g\in2U$. It is a boundary point of $K+x$, and points near it outside $K+x$ are covered by the other translates $K+y$, $y\in S'$. These are finitely many closed sets, so $x+g\in K+y$ for some $y\ne x$. As $U+x$ and $U+y$ are disjoint, a hyperplane through $x+g$ separates $K+x$ and $K+y$. Since $g$ is a relative interior point of a facet, it is parallel to $\{f=0\}$. Hence $f\ge1+f(x)$ on $K+y$, so $-1+f(y)\ge1+f(x)$. This forces $f(x)=-1$, a contradiction.
+
+\emph{First case: $N$ spans $\R^4$.} Take four linearly independent points of $N$ as a basis. In the dual coordinates each facet functional is a vector in $\{1,-1\}^4$. So $K=\{x:|f\cdot x|\le1\text{ for }f\in\Phi\}$, where $\Phi$ consists of representatives of some of the eight opposite pairs of $\{1,-1\}^4$. As $K$ is not a parallelotope, $|\Phi|\ge5$. The number of vertices of all these polytopes is found by enumerating the solutions of the systems of four independent equations $f\cdot x=\pm1$ in rational arithmetic (\texttt{slabs.py}):
+\begin{center}\small
+\begin{tabular}{@{}c@{\qquad}l@{}}
+\hline
+$|\Phi|$ & number of sets $\Phi$ and of vertices of $K$\\\hline
+$5$ & $48$ with $12$ vertices, $8$ with $14$ vertices\\
+$6$ & $16$ with $10$ vertices, $12$ with $12$ vertices\\
+$7$ & $8$ with $10$ vertices\\
+$8$ & $1$ with $8$ vertices\\\hline
+\end{tabular}
+\end{center}
+So $K$ has at most seven pairs of vertices, and seven lines illuminate $\partial K$ by Lemma~\ref{l:basic}(b).
+
+\emph{Second case: $N$ lies in a three-dimensional subspace $E$.} By Lemma~\ref{l:joint}(c), $N$ spans $E$ and $|N|=8$. Choose three facet functionals $x_1,x_2,x_3$ that are independent on $E$. They take values $\pm1$ on $N$, so $N$ consists of the eight points $\{1,-1\}^3$ in these coordinates of $E$. A functional $\sum c_ix_i$ on $E$ with values $\pm1$ at all eight points is one of $\pm x_i$, since a change of one sign changes the value by $2|c_i|\in\{0,2\}$, and $\sum|c_i|=1$ is the maximum. Extend $x_1,x_2,x_3$ to coordinates $(x_1,x_2,x_3,s)$ of $\R^4$ with $E=\{s=0\}$. Each facet functional is $\pm(x_i+cs)$ for some $i$ and some real $c$. For fixed $i$ only the smallest and the largest $c$ matter, and after replacing $x_i$ by $x_i+c's$ with their mean $c'$ we get
+\[
+ K=\{(x,s):|x_i|+b_i|s|\le1,\ i=1,2,3\},\qquad b_i\ge0 .
+\]
+Let $\beta=\max b_i$, which is positive as $K$ is bounded. At most one $b_i$ is $0$, since otherwise $K$ would be the product of a square and a parallelogram. For $0\le s\le1/\beta$ the slices of $K$ are boxes whose side lengths are affine functions of $s$, so all vertices of $K$ have $s\in\{0,1/\beta,-1/\beta\}$. The eight points of $N$ are illuminated by four lines, a point $(x,0)$ by the direction $(-x,0)$. The vertices with $s=1/\beta$ are illuminated by the direction $(0,0,0,-1)$ if all $b_i$ are positive. If $b_1=0$, say, the two directions $(\pm1,0,0,-1)$ suffice. The opposite directions illuminate the vertices with $s=-1/\beta$. Altogether at most six lines illuminate $\partial K$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{t:finite}(1) and (2)]
+(1) We may add pairs of boundary points to $S$ until it has ten pairs. If no three points are joint, use Lemma~\ref{l:ten}. Otherwise use one line for three joint pairs. Seven pairs remain. If two of them are joint, six lines suffice for these seven pairs, and we have seven lines in total. If not, the remaining $14$ points are mutually antipodal, and Theorem~\ref{t:seven} gives seven lines for all of $\partial K$.
+
+(2) A parallelotope is illuminated by the directions from its vertices to its centre. Suppose $K$ is not a parallelotope. If no three points of $S$ are joint, use part (3). Otherwise one line illuminates three pairs, and by (1) seven lines illuminate the other pairs, of which there are at most ten.
+\end{proof}
+
+For the sharpness of $14$ note that a vertex $c$ of $[-1,1]^4$ that belongs to a body $K\subseteq[-1,1]^4$ is only illuminated by directions $u$ with $u_ic_i<0$ for all $i$. In the second example after Corollary~\ref{c:poly} the plane $x_1+x_2+2x_3+2x_4=4$ cuts off the vertex $(1,1,1,1)$. On the four edges at this vertex it meets the vertices $(-1,1,1,1)$ and $(1,-1,1,1)$ and the points $(1,1,0,1)$ and $(1,1,1,0)$. So the polytope has $14+4=18$ vertices.
+
+The method stops at $13$ pairs: with one line for a joint triple, it would need seven lines for the other eleven of $14$ pairs, and we do not know whether these exist.
+
+\section{At most five pairs of contact points}\label{s:john}
+
+\subsection{Reduction to cylinders}
+
+Let $B\subseteq K\subseteq P$ with $P=\{x:|u_i\cdot x|\le1\}$ be as in Theorem~\ref{t:john}. Taking traces in $\sum\lambda_iu_iu_i^T=I_4$ gives $\sum\lambda_i=4$, and so $\|x\|^2=\sum\lambda_i(u_i\cdot x)^2\le4$ for $x\in P$.
+
+\begin{lemma}\label{l:cylinder}
+Suppose there are $d_1,\dots,d_8\in\R^4$ with $0<\|d_j\|\le1$ such that $f(x)=\max_j|d_j\cdot x|$ satisfies
+\begin{equation}\label{e:cyl}
+ \|x\|^2-f(x)^2<\tfrac{99}{100}\quad\text{and}\quad\|x\|\le3f(x)\qquad(x\in P).
+\end{equation}
+Then the $16$ directions $\pm d_j$ illuminate $\partial K$, and $16$ translates of $\frac{1199}{1200}K$ cover $K$.
+\end{lemma}
+
+\begin{proof}
+Let $x\in\partial K$, so $1\le\|x\|\le2$. Choose a unit vector $v$ that is a positive multiple of $d_j$ or $-d_j$ for some $j$, with $m=v\cdot x\ge f(x)$. Then $\frac13\le m\le2$. The vector $y=x-mv$ has $\|y\|^2=\|x\|^2-m^2<\frac{99}{100}$, so $y\in\inte B\subseteq\inte K$ and $-v$ illuminates $x$. Also $\|y\|<\frac{199}{200}$, and
+\[
+ x-\tfrac13v=\Bigl(1-\frac1{3m}\Bigr)x+\frac1{3m}\,y\in\Bigl(1-\frac1{600m}\Bigr)K\subseteq\frac{1199}{1200}K .
+\]
+The $16$ translates of $\frac{1199}{1200}K$ by $\pm\frac13d_j/\|d_j\|$ contain $0$. So they contain with $x$ also the segment from $0$ to $x$, and hence cover $K$.
+\end{proof}
+
+This is the argument of \cite[Section~2]{prymak22} with other constants. It remains to find eight such vectors for each system of contact normals.
+
+\subsection{Four parameters}
+
+There are at least four normals. If $m=4$ they form an orthonormal basis, and we repeat one of them and split its weight. So let $m=5$, and use the indices $0,\dots,4$. The $5\times4$ matrix with rows $\sqrt{\lambda_i}\,u_i^T$ has orthonormal columns. Its image is the hyperplane $a^\perp$ of a unit vector $a\in\R^5$. The matrix maps $\R^4$ isometrically onto $a^\perp$, and $u_i$ to the normalized orthogonal projection of $e_i$ to $a^\perp$. After changes of signs and names
+\[
+ a=(1,t)/\|(1,t)\|,\qquad1\ge t_1\ge t_2\ge t_3\ge t_4\ge0 .
+\]
+Up to isometry $P$ depends only on $t$.
+
+Cover the range of $t$ by cubes. Consider one with side $1/n$, lower corner $l$ and upper corner $h$, and extend both by $l_0=h_0=1$. Put
+\[
+ c=\tfrac12(l+h),\quad s=\|c\|,\quad b=c/s,\quad A=\|l\|,\quad\Theta=\frac1{n(A+\sqrt{A^2-1/n^2})} .
+\]
+We compare $a^\perp$ with $b^\perp$. Let $\vartheta$ be the angle of $a$ and $b$. Since $\|(1,t)-c\|\le1/n$ and $\|(1,t)\|\ge A$ we have $\sin\vartheta\le1/(nA)$. Both vectors have nonnegative entries and positive first entry, so $\vartheta<\pi/2$ and $\tan(\vartheta/2)=\sin\vartheta/(1+\cos\vartheta)\le\Theta$. Let $M$ be the reflection in $(a+b)^\perp$ followed by the reflection in $b^\perp$. Then $Ma=b$, so $M$ maps $a^\perp$ to $b^\perp$. Let $\pi_a,\pi_b$ be the orthogonal projections to these hyperplanes. A computation gives
+\[
+ M\pi_ae_i=\pi_bMe_i=\pi_be_i-\frac{a_i+b_i}{1+a\cdot b}\,\pi_ba .
+\]
+The left side has norm $\sqrt{1-a_i^2}$, and $\|\pi_ba\|/(1+a\cdot b)=\tan(\vartheta/2)$. So the sine of the angle between the lines of $M\pi_ae_i$ and $\pi_be_i$ is at most
+\begin{equation}\label{e:delta}
+ \delta_i=\frac{\alpha_i+b_i}{\sqrt{1-\alpha_i^2}}\,\Theta,\qquad
+ \alpha_i=\frac{h_i}{\sqrt{h_i^2+A^2-l_i^2}}\ge a_i ,
+\end{equation}
+provided $\alpha_i<1$.
+
+Choose an orthonormal basis of $b^\perp$ as follows. With $q=(c_1,\dots,c_4)$, so that $s^2=1+\|q\|^2$, the $5\times4$ matrix with first row $-q^T/s$ and lower block $I_4-qq^T/(s(s+1))$ has orthonormal columns orthogonal to $b$. In this basis the normalized projections of the $e_i$ to $b^\perp$ are, up to sign,
+\[
+ r_0=\frac q{\|q\|},\qquad r_i=\frac{e_i-c_iq/(s(s+1))}{\sqrt{1-c_i^2/s^2}}\quad(1\le i\le4).
+\]
+From now on we regard $P$ as a subset of this copy of $\R^4$, by means of $M$. For $x\in P$ and $\alpha_i<1$
+\begin{equation}\label{e:strip}
+ |r_i\cdot x|\le1+1.733\,\delta_i .
+\end{equation}
+If $\delta_i>1$ this follows from $\|x\|\le2$. Otherwise let $w\le1$ be the absolute value of the inner product of $x$ with the unit normal of the $i$-th strip of $P$. Then $|r_i\cdot x|\le w+\delta_i\sqrt{4-w^2}$. This is increasing in $w\in[0,1]$, and it is $1+\sqrt3\,\delta_i$ at $w=1$.
+
+\subsection{The certificate}
+
+Let $D=10^4$. For each cube the file \texttt{cylinders.txt} contains integer vectors $z_0,\dots,z_4\in\mathbb Z^4$ and $d_1,\dots,d_8\in\mathbb Z^4$.
+
+\begin{lemma}[computer-assisted]\label{l:cert}
+The cubes in the file cover $\{t:1\ge t_1\ge t_2\ge t_3\ge t_4\ge0\}$. For each of them $P\subseteq P':=\{x:|z_i\cdot x|\le D,\ 0\le i\le4\}$, and \eqref{e:cyl} holds on $P'$ for the vectors $d_j/D$.
+\end{lemma}
+
+\begin{proof}
+There are $2230$ cubes, $147$ with side $\frac18$ and $2083$ with side $\frac1{16}$. The program \texttt{cylinders.py} starts with the unit cube, divides cubes into $16$ halves of the side as needed, keeps those whose lower corner has nonincreasing coordinates, and verifies that exactly the cubes of the file are obtained. A point $t$ with nonincreasing coordinates lies in a cube of this kind on each scale.
+
+For the inclusion $P\subseteq P'$ it checks for each $i$ that either $2\|z_i\|\le D$, or $\alpha_i<1$ and
+\[
+ \gamma:=z_i\cdot r_i>0,\qquad \gamma(1+1.733\,\delta_i)+2\sqrt{\|z_i\|^2-\gamma^2}\le D .
+\]
+By \eqref{e:strip} and $\|x\|\le2$ this implies $|z_i\cdot x|\le D$ on $P$, as one sees by writing $z_i$ as the sum of $\gamma r_i$ and a vector orthogonal to $r_i$. All square roots are enclosed between rational numbers with denominator $10^{15}$, and the enclosures are used in the direction that makes the check stronger.
+
+The program \texttt{cylinders.cpp} verifies \eqref{e:cyl} on $P'$ in integer arithmetic. It checks that $z_0,\dots,z_4$ span $\R^4$, that $d_1,\dots,d_8$ do, and that $0<\|d_j\|\le D$. So $P'$ is a polytope and $f(x)=\max_j|d_j\cdot x|/D$ is positive for $x\ne0$. Divide $P'$ into the polytopes on which $f$ equals a given one of the $16$ linear forms $\pm d_j\cdot x/D$. On each of them the functions $\|x\|^2-f(x)^2$ and $\|x\|-3f(x)$ are convex, the first because $\|d_j\|\le D$. So it is enough to check the vertices. At $x=0$ the inequalities hold. Let $x\ne0$ be a vertex, and consider $(x,y)=(x,f(x))\in\R^5$. It is a vertex of a polyhedron defined by $|z_i\cdot x|\le D$, $|d_j\cdot x|\le Dy$ and one equation $\pm d_j\cdot x=Dy$. So there are five independent equations
+\[
+ z_i\cdot x=\pm D,\qquad d_j\cdot x=\pm Dy
+\]
+that hold at $(x,y)$, among them one of the second kind. At least one is of the first kind, since equations of the second kind alone have the solution $(0,0)$. Since $y>0$, the five equations belong to five different vectors. The program goes through all choices of five of the $13$ vectors with at least one of each kind and through all $16$ choices of signs up to a common factor. It solves the homogeneous system
+\[
+ z_i\cdot X=\pm H,\qquad d_j\cdot X=\pm G
+\]
+by $5\times5$ minors, where $(x,y)=(DX/H,G/H)$. It omits the cases in which $H$ or $G$ vanishes or they have different signs, which do not give a vertex with $y>0$. After a change to $H,G>0$ it checks whether $|z_i\cdot X|\le H$ and $|d_j\cdot X|\le G$ for all $i,j$. If so, it verifies
+\[
+ D^2\|X\|^2<H^2-\lfloor H^2/100\rfloor+G^2,\qquad D^2\|X\|^2\le9G^2 .
+\]
+Since both sides of the first inequality are integers, it implies the inequality with $H^2/100$ in place of its integer part, and this is the first part of \eqref{e:cyl}. The entries of the vectors are at most $D$ in absolute value, so $|X_k|\le36D^3$ and $H,G\le96D^4$. Hence the inner products fit into $64$ bits and the squares into $128$ bits.
+\end{proof}
+
+Theorem~\ref{t:john} follows from Lemmas~\ref{l:cylinder} and~\ref{l:cert}. A second program, \texttt{cylinders\_float.py}, recomputes the vertices in floating-point arithmetic by a different method. It finds $0.98986$ for the maximum of $\|x\|^2-f(x)^2$ and $2.1384$ for that of $\|x\|/f(x)$. The certificate was found by a numerical search, on which the proof does not depend.
+
+For six contact pairs the image of the corresponding matrix has codimension two in $\R^6$, and there are eight parameters instead of four. We did not carry out such a computation.
+
+\section{Programs and limits of what was checked}
+
+The programs and the certificate are at
+\begin{center}\url{https://github.com/macklpgr/illumination-dimension-four}\end{center}
+The script \texttt{check/all.sh} runs all exact checks and compares the result with the stored output. It needs Python~3 and a C++17 compiler and takes a few minutes. Two further checks need the packages SymPy (\texttt{rigidity.py}) and NumPy (\texttt{cylinders\_float.py}).
+\begin{center}\small
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{@{}l@{\quad}l@{\quad}l@{}}
+\hline
+Statement & Programs & Role\\\hline
+Lemma~\ref{l:orders} & \texttt{orders.cpp} & proof, all $3^{24}$ and all $3^{12}$ colourings\\
+ & \texttt{families.cpp}, \texttt{audit.cpp}, \texttt{symmetric.py} & second implementation\\
+ & \texttt{bodies.py} & test on $400$ polytopes\\
+Lemma~\ref{l:rigid} & \texttt{seven.py}; \texttt{rigidity.py} & proof, two implementations\\
+Lemma~\ref{l:ten} & \texttt{slabs.py} & proof\\
+Lemma~\ref{l:cert} & \texttt{cylinders.py}, \texttt{cylinders.cpp} & proof\\
+ & \texttt{cylinders\_float.py} & second computation, not rigorous\\\hline
+\end{tabular}
+\end{center}
+The computations prove the finite statements named in the table. The arguments that lead from convex bodies to these statements are in the text and were not checked by a proof assistant. The proof of Theorem~\ref{t:half} depends only on Lemma~\ref{l:orders}, that of Theorem~\ref{t:finite}(3) on no computation, and the proofs of Theorems~\ref{t:seven} and~\ref{t:finite}(1), (2) do not use Sections~\ref{s:half} and~\ref{s:john} except for Lemma~\ref{l:basic}.
+
+\section*{Contributions and use of AI}
+
+The mathematics was found and written by AI systems run by Mack Grenfell. GPT-6.3 Astra in Codex found the theorems and proofs and wrote the first drafts and the programs \texttt{families.cpp}, \texttt{audit.cpp}, \texttt{symmetric.py}, \texttt{rigidity.py}, \texttt{slabs.py}, \texttt{cylinders.py} and \texttt{cylinders.cpp}. Claude Opus 5.6 merged the drafts, re-derived the proofs, wrote this text and wrote the programs \texttt{orders.cpp}, \texttt{bodies.py}, \texttt{seven.py} and \texttt{cylinders\_float.py}. All programs were run on the version published here. No person has checked the proofs, and the paper has not been peer reviewed.
+
+\begingroup\small\setlength{\itemsep}{2pt}
+\begin{thebibliography}{99}
+
+\bibitem{ahz} D.~Aiger, S.~Har-Peled and G.~\v Zu\v zi\'c.
+Hadwiger's covering conjecture in three dimensions.
+Preprint, 2026. \arx{2611.32334}.
+
+\bibitem{abp} A.~Arman, A.~V.~Bondarenko and A.~Prymak.
+On Hadwiger's covering problem in small dimensions.
+\emph{Canadian Mathematical Bulletin} \textbf{68} (2025), 1239--1250. \arx{2404.00547}.
+
+\bibitem{ball} K.~Ball.
+An elementary introduction to modern convex geometry.
+In \emph{Flavors of Geometry}, MSRI Publications 31, 1997, 1--58.
+
+\bibitem{berge} C.~Berge.
+Sur le couplage maximum d'un graphe.
+\emph{Comptes Rendus de l'Acad\'emie des Sciences, Paris} \textbf{247} (1958), 258--259.
+
+\bibitem{bk} K.~Bezdek and M.~A.~Khan.
+The geometry of homothetic covering and illumination.
+In \emph{Discrete Geometry and Symmetry}, Springer, 2018, 1--30. \arx{1602.06040}.
+
+\bibitem{boltyanski} V.~G.~Boltyanski.
+The problem of illuminating the boundary of a convex body (in Russian).
+\emph{Izvestiya Moldavskogo Filiala Akademii Nauk SSSR} \textbf{76} (1960), 77--84.
+
+\bibitem{dg} L.~Danzer and B.~Gr\"unbaum.
+\"Uber zwei Probleme bez\"uglich konvexer K\"orper von P.~Erd\H os und von V.~L.~Klee.
+\emph{Mathematische Zeitschrift} \textbf{79} (1962), 95--99.
+
+\bibitem{gm} I.~Ts.~Gohberg and A.~S.~Markus.
+A certain problem about the covering of convex sets with homothetic ones (in Russian).
+\emph{Izvestiya Moldavskogo Filiala Akademii Nauk SSSR} \textbf{76} (1960), 87--90.
+
+\bibitem{hadwiger} H.~Hadwiger.
+Ungel\"oste Probleme, Nr.~20.
+\emph{Elemente der Mathematik} \textbf{12} (1957), 121.
+
+\bibitem{john} F.~John.
+Extremum problems with inequalities as subsidiary conditions.
+In \emph{Studies and Essays Presented to R.~Courant on His 60th Birthday},
+Interscience, New York, 1948, 187--204.
+
+\bibitem{kv} T.~Kobos and M.~Varivoda.
+On the Banach--Mazur distance in small dimensions.
+Preprint, 2023. \arx{2305.06427}.
+
+\bibitem{lassak} M.~Lassak.
+Solution of Hadwiger's covering problem for centrally symmetric convex bodies in $E^3$.
+\emph{Journal of the London Mathematical Society} \textbf{30} (1984), 501--511.
+
+\bibitem{levi} F.~W.~Levi.
+\"Uberdeckung eines Eibereiches durch Parallelverschiebung seines offenen Kerns.
+\emph{Archiv der Mathematik} \textbf{6} (1955), 369--370.
+
+\bibitem{lt} G.~Livshyts and K.~Tikhomirov.
+Cube is a strict local maximizer for the illumination number.
+\emph{Discrete \& Computational Geometry} \textbf{63} (2020), 209--228. \arx{1710.05070}.
+
+\bibitem{papa} I.~Papadoperakis.
+An estimate for the problem of illumination of the boundary of a convex body in $E^3$.
+\emph{Geometriae Dedicata} \textbf{75} (1999), 275--285.
+
+\bibitem{pw} Q.~Peng and P.~Wu.
+Illumination near the half-cube and beyond in dimension four.
+Preprint, version~3, 2026. \dto{10.5281/zenodo.24898215}.
+
+\bibitem{prymak32} A.~Prymak.
+Thirty-two illuminating directions for centrally symmetric convex bodies in $\R^4$.
+Preprint, 2026. \hex{2612.00234}.
+
+\bibitem{prymak22} A.~Prymak (curator).
+Twenty-two illuminating directions for centrally symmetric convex bodies in $\R^4$.
+Computer-generated note, 2026. \hex{2612.03105}.
+
+\bibitem{ps} A.~Prymak and V.~Shepelska.
+On the Hadwiger covering problem in low dimensions.
+\emph{Journal of Geometry} \textbf{111} (2020), article 42. \arx{1811.08962}.
+
+\bibitem{schejter} A.~Schejter.
+Illumination of finite boundary sets and convex bodies with prescribed cube corners.
+Preprint, 2026. \hex{2612.01032}.
+
+\bibitem{sv} W.~R.~Sun and B.-H.~Vritsiou.
+Illuminating 1-unconditional convex bodies in $\R^3$ and $\R^4$, and certain cases in higher dimensions.
+\emph{Canadian Journal of Mathematics}, published online 2025. \arx{2407.11331}.
+
+\bibitem{wu} S.~Wu.
+Five antipodal points and the illumination of a three-dimensional convex body.
+Preprint, 2026. \arx{2612.08811}.
+
+\end{thebibliography}\endgroup
+\end{document}

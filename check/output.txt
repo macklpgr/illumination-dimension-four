@@ -1,0 +1,35 @@
+part 0 of 4: 1225953 families, 70639669161 colourings
+part 1 of 4: 387658 families, 70596622440 colourings
+part 2 of 4: 1223264 families, 70596622440 colourings
+part 3 of 4: 387388 families, 70596622440 colourings
+sum of the parts: 282429536481 (3^24 = 282429536481)
+symmetric colourings checked: 531441
+Representatives by size of D: [(0, 82), (1, 228), (2, 540), (3, 816), (4, 908), (5, 730), (6, 466), (7, 220), (8, 90), (9, 30), (10, 9), (11, 2), (12, 1)]
+Checked 4122 orbits covering 531441 colorings
+Tests per witness: 304
+8 101
+9 65
+10 172
+11 742
+12 1546
+13 4267
+14 6180
+15 18249
+16 22308
+17 81168
+18 24048
+19 57047
+20 7068
+21 5217
+22 9769
+23 16594
+24 2832
+Verified 282429536481 colorings from 231 representative roots.
+bodies tested: 400, vertices: 11115, S and D both nonempty: 149, unperturbed diagonals suffice: 365
+seven pairs, second check: 908 sign lists, rays {0: 572, 1: 224, 2: 112}
+5 [(12, 48), (14, 8)]
+6 [(10, 16), (12, 12)]
+7 [(10, 8)]
+8 [(8, 1)]
+Checked partition and contact enclosures {8: 147, 16: 2083}
+Checked 2230 eight-cylinder covers.
