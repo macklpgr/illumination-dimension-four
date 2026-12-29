@@ -1,5 +1,7 @@
 # Partial results on Hadwiger's covering conjecture in dimension four
 
+[Hexagon 2612.10827](https://hexagonmath.org/2612.10827) · [interactive page](https://onlytheorems.com/paper/illumination-dimension-four)
+
 A direction *illuminates* a boundary point of a convex body if a small step in that direction leads into the interior. Hadwiger's covering conjecture says that 2ᵈ directions are enough for the whole boundary of every d-dimensional convex body.
 
 **The conjecture stays open in dimension four, also for centrally symmetric bodies.** The smallest general bound for centrally symmetric four-dimensional bodies that we found is 22, in a [computer-generated note curated by Andriy Prymak](https://hexagonmath.org/2612.03105). This paper proves 16 or fewer for some classes of bodies in dimension four:
